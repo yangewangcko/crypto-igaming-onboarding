@@ -118,6 +118,14 @@
               <img class="diagram" src="assets/product-flow.jpg"
                    alt="Store card solution: card verification through Flow, then storing the validated card credentials for future payments" loading="lazy" />
             </a>
+            <p style="margin-top:16px;">To enable the store card feature with Flow, create the
+              <a href="https://www.checkout.com/docs/payments/accept-payments/accept-a-payment-on-your-website/extend-your-flow-integration/accept-payments-with-stored-card-credentials" target="_blank" rel="noopener">payment session</a>
+              with card storage enabled in the payment method configuration.</p>
+            <pre class="code-block"><code>"payment_method_configuration": {
+  "card": {
+    "store_payment_details": "enabled"
+  }
+},</code></pre>
           </div>
 
           <div class="subsection" id="full-card-api">

@@ -118,6 +118,14 @@
               <img class="diagram" src="../assets/product-flow.jpg"
                    alt="卡片存储方案：通过 Flow 完成卡片验证，并存储验证通过的卡片凭证用于后续支付" loading="lazy" />
             </a>
+            <p style="margin-top:16px;">要通过 Flow 启用卡片存储功能，请在创建
+              <a href="https://www.checkout.com/docs/payments/accept-payments/accept-a-payment-on-your-website/extend-your-flow-integration/accept-payments-with-stored-card-credentials" target="_blank" rel="noopener">支付会话（payment session）</a>
+              时在支付方式配置中启用卡片存储。</p>
+            <pre class="code-block"><code>"payment_method_configuration": {
+  "card": {
+    "store_payment_details": "enabled"
+  }
+},</code></pre>
           </div>
 
           <div class="subsection" id="full-card-api">
