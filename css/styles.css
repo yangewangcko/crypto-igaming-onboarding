@@ -310,3 +310,10 @@ pre.code-block code { background: none; border: none; padding: 0; }
   .site-nav.open { display: flex; }
   .demo-frame iframe { height: 560px; }
 }
+
+/* Wide data tables scroll on small screens; tick/cross cells */
+.doc-content .box { overflow-x: auto; }
+.doc-content table.char-table td { text-align: center; font-weight: 700; }
+.doc-content table.char-table td.ok { color: #1a7f37; }
+.doc-content table.char-table td.no { color: #c62828; }
+.doc-content table.data-table.grouped td { padding-left: 14px; }

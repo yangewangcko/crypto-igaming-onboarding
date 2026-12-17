@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Industry News — Merchant Onboarding — Checkout.com</title>
-  <meta name="description" content="Regulatory and scheme updates that matter to crypto and iGaming merchants — MiCA authorisation and the card scheme Account Funding Transaction (AFT) mandate." />
+  <meta name="description" content="Regulatory and scheme updates that matter to crypto and iGaming merchants — the card scheme Account Funding Transaction (AFT) mandate, AFT data integrity checks and MiCA authorisation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,8 +45,8 @@
         <p class="breadcrumb"><a href="index.html">Home</a> / Industry News</p>
         <h1>Industry News</h1>
         <p>Regulatory and card scheme changes that affect how crypto and iGaming merchants onboard and process
-          payments. The items below are illustrative examples — confirm current dates and requirements with your
-          onboarding team before acting.</p>
+          payments. Last updated December 2026. Scheme dates can change, so confirm the requirements for your
+          business with your account manager before acting.</p>
       </div>
     </div>
 
@@ -55,12 +55,187 @@
       <nav class="doc-toc" aria-label="On this page">
         <p class="toc-title">On this page</p>
         <ul>
-          <li><a href="#mica">MiCA authorisation for crypto</a></li>
           <li><a href="#aft-mandate">Card scheme AFT mandate</a></li>
+          <li><a href="#aft-data-integrity">AFT data integrity requirements</a></li>
+          <li><a href="#mica">MiCA authorisation for crypto</a></li>
         </ul>
       </nav>
 
       <div class="doc-content">
+        <!-- AFT mandate -->
+        <section class="doc-section" id="aft-mandate">
+          <p class="eyebrow">Card schemes · Global</p>
+          <h2>Account Funding Transaction (AFT) mandate</h2>
+          <div class="note note-igaming">
+            <span class="note-tag">Crypto, iGaming &amp; trading</span>
+            <p>Visa and Mastercard require payments that load money into an account, wallet or balance to be sent
+              as Account Funding Transactions (AFTs) rather than standard purchases. Most deadlines below have
+              already passed, so in-scope merchants should be processing AFTs now. Status as of December 2026.</p>
+          </div>
+          <p>An Account Funding Transaction (AFT) is a card payment that funds an account rather than paying for
+            goods or services. Examples are topping up an e-wallet, a crypto exchange or trading account, a
+            brokerage account, or a gambling balance. The card schemes require these payments to be flagged as
+            AFTs and to carry sender (and, where required, recipient) data, so the money movement is transparent
+            to issuers.</p>
+
+          <h3>Which transactions are in scope</h3>
+          <div class="subsection box">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Scheme</th><th scope="col">Impacted MCCs</th><th scope="col">Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Visa</th>
+                  <td>4829, 6051 (crypto), 6540, 6211, 6012 (depending on the use case)</td>
+                  <td>All cryptocurrency transactions must be AFTs. Gambling MCCs are <strong>not</strong> mandated
+                    and can still be sent as purchase / quasi-cash.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Mastercard</th>
+                  <td>4829, 6538, 6540, 6051 (crypto), 6211 (high- and low-risk securities); gambling MCCs 7800,
+                    7801, 7802 (U.S. only), 7994, 7995, 9406 (outside the U.S.)</td>
+                  <td>Buying crypto directly can stay a purchase. Loading an account to use for future crypto
+                    purchases must be an AFT. In Europe, gambling can still be sent as purchase.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Visa compliance dates</h3>
+          <div class="subsection box">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Region / scope</th><th scope="col">Effective date</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">U.S. (excluding MCC 6211)</th><td class="num">31 January 2025</td></tr>
+                <tr><th scope="row">Hong Kong (excluding MCC 6211)</th><td class="num">31 July 2025</td></tr>
+                <tr><th scope="row">Canada</th><td>Already in effect. If you already process AFTs with another provider, you must also process them as AFTs with Checkout.com Canada.</td></tr>
+                <tr><th scope="row">UK, EEA, MENA, Australia, New Zealand, Singapore (excluding MCC 6211)</th><td class="num">31 March 2026</td></tr>
+                <tr><th scope="row">Domestic France, Australia and New Zealand</th><td class="num">31 August 2026</td></tr>
+                <tr><th scope="row">All MCC 6211 merchants, globally, including high-risk investment products (see below)</th><td class="num">18 October 2026</td></tr>
+                <tr><th scope="row">Debt repayment: AP, CEMEA and LAC (excluding Chile and Puerto Rico)</th><td>25 July 2026 for new clients<br />28 July 2028 for existing clients</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Cross-border extension.</strong> For cards issued in the following markets,
+              <em>cross-border</em> transactions can still be sent as purchase until <strong>1 April 2027</strong>.
+              Domestic transactions must already be AFTs: Andorra, Armenia, Australia, Belgium, Brazil, Canada,
+              France, Gabon, Ghana, Hong Kong, Jordan, Kuwait, Mauritius, Mexico, Mongolia, Netherlands, New
+              Zealand, the Philippines, Saudi Arabia, South Africa, Taiwan, Trinidad and Tobago, and Türkiye
+              (plus Kosovo for merchants contracted with Checkout.com MENA).</p>
+            <p><strong>No extension.</strong> Visa declined extensions for cards issued in Angola, Antigua and
+              Barbuda, Egypt, Grenada, Japan, Kazakhstan, Luxembourg, Morocco, Puerto Rico, Saint Kitts and Nevis,
+              Saint Lucia, Saint Vincent and the Grenadines, Singapore and the United Arab Emirates. Any other
+              market not on the extension list must switch to AFT now.</p>
+          </div>
+
+          <h3>Mastercard compliance dates</h3>
+          <div class="subsection box">
+            <table class="data-table grouped">
+              <thead>
+                <tr><th scope="col">MCCs</th><th scope="col">Region</th><th scope="col">Effective date</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" rowspan="3">6051 (crypto), 6211 (securities), gambling</th><td>U.S. (crypto, high-risk securities, gambling)</td><td class="num">30 April 2025</td></tr>
+                <tr><td>Canada (crypto and high-risk securities)</td><td class="num">15 April 2026</td></tr>
+                <tr><td>UK, Europe and MENA (crypto and securities)</td><td class="num">31 March 2027 <span class="muted">(extended)</span></td></tr>
+                <tr><th scope="row" rowspan="3">4829, 6538, 6540 (money transfer and funding)</th><td>MENA</td><td class="num">31 August 2026 <span class="muted">(extended)</span></td></tr>
+                <tr><td>Australia, Canada, Hong Kong, New Zealand, Singapore, U.S.</td><td class="num">31 October 2026 <span class="muted">(extended)</span></td></tr>
+                <tr><td>UK and Europe</td><td class="num">31 July 2027 <span class="muted">(extended)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Trading, CFDs and other high-risk investment products</h3>
+          <ul>
+            <li><strong>Visa:</strong> from <strong>18 October 2026</strong>, CFDs, binary options, rolling spot
+              forex, financial spread betting (prediction markets), crypto options trading and ICOs must use AFTs to
+              fund trades and OCTs to pay out proceeds. These merchants must use MCC 6211, be licensed by the
+              relevant financial authority, and be registered under the Visa Integrity Risk Program (VIRP).</li>
+            <li><strong>Mastercard:</strong> topping up a trading or brokerage account before trading is a funding
+              transaction (AFT). A payment that directly executes a trade at the same time is a purchase.</li>
+          </ul>
+
+          <h3>Visa high-risk corridor blocks</h3>
+          <ul>
+            <li>AFTs for inbound money movement into the U.S. are not allowed.</li>
+            <li>AFTs for outbound money movement from India-issued cards are not allowed.</li>
+            <li>Cross-border purchases from Ukraine-issued cards for money movement use cases must be migrated to AFTs.</li>
+          </ul>
+
+          <h3>What it means for you</h3>
+          <p>If you are in scope, send qualifying payments as AFTs (set <code>processing.aft: true</code>) and
+            include the required sender and recipient data. Ask your account manager to enable AFT processing on
+            your account. Sending in-scope payments as purchases can lead to higher decline rates and scheme
+            non-compliance assessments. From January 2027, Checkout.com also validates the data in every AFT
+            request; see <a href="#aft-data-integrity">AFT data integrity checks</a> below. See
+            <a href="payin.html">Payin</a> for integration details.</p>
+          <p class="muted">Sources: Checkout.com —
+            <a href="https://support.checkout.com/hc/en-us/articles/23424218845970-What-are-the-compliance-dates-to-switch-to-Account-Funding-Transactions-AFTs" target="_blank" rel="noopener">Compliance dates to switch to AFTs ↗</a> ·
+            <a href="https://www.checkout.com/docs/payments/manage-payments/perform-an-account-funding-transaction" target="_blank" rel="noopener">Perform an Account Funding Transaction ↗</a></p>
+        </section>
+
+        <!-- AFT data integrity -->
+        <section class="doc-section" id="aft-data-integrity">
+          <p class="eyebrow">Card schemes · Global · From 31 January 2027</p>
+          <h2>AFT data integrity requirements</h2>
+          <div class="note">
+            <span class="note-tag">Action required</span>
+            <p>From <strong>31 January 2027</strong>, Checkout.com enforces the schemes' data integrity checks on
+              AFT requests. A request whose name, address or city values fail the checks is declined with
+              HTTP <code>422 Unprocessable Content</code>.</p>
+          </div>
+          <p>The checks apply to these fields in the AFT request:</p>
+          <ul>
+            <li><strong>Names:</strong> <code>sender.first_name</code>, <code>sender.last_name</code>,
+              <code>recipient.first_name</code>, <code>recipient.last_name</code>, <code>sender.company_name</code></li>
+            <li><strong>Address:</strong> <code>sender.address.address_line1</code>, <code>sender.address.address_line2</code>,
+              <code>recipient.address.address_line1</code>, <code>recipient.address.address_line2</code></li>
+            <li><strong>City:</strong> <code>sender.address.city</code>, <code>recipient.address.city</code></li>
+          </ul>
+
+          <h3>Allowed characters</h3>
+          <div class="subsection box">
+            <table class="data-table char-table">
+              <thead>
+                <tr><th scope="col">Character</th><th scope="col">Individual name</th><th scope="col">Company name</th><th scope="col">Address line</th><th scope="col">City</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Letters (any script)</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+                <tr><th scope="row">Digits 0–9</th><td class="no">✕</td><td class="ok">✓</td><td class="ok">✓</td><td class="no">✕</td></tr>
+                <tr><th scope="row"><code>-</code> <code>'</code> <code>‘</code> <code>’</code> <code>.</code></th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+                <tr><th scope="row"><code>,</code></th><td class="no">✕</td><td class="no">✕</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+                <tr><th scope="row"><code>&amp;</code></th><td class="no">✕</td><td class="ok">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+                <tr><th scope="row"><code>#</code> <code>/</code> <code>\</code> <code>:</code></th><td class="no">✕</td><td class="no">✕</td><td class="ok">✓</td><td class="no">✕</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Other rules</h3>
+          <ul>
+            <li>Any other special character or punctuation, and any digit other than 0–9, is declined.</li>
+            <li>Values that are only whitespace, or that contain tabs, are declined. Single or repeated spaces between words are fine.</li>
+            <li>Individual names and city values must contain at least one letter. Company names must contain at least one letter or digit.</li>
+            <li>Individual first or last names are declined if they contain any of these as a whole word, in any
+              case: <code>TECHNOBANK</code>, <code>INSTANT</code>, <code>VIRTUAL</code>, <code>KDV</code>,
+              <code>PRIVATE</code>, <code>Unknown</code>, <code>Test</code>. For example, "John Test" and "John-Test" are
+              declined but "Testament" is accepted.</li>
+            <li><code>Na</code> is accepted as a name; <code>N/A</code> is not.</li>
+            <li>A sender or recipient country of CU, IR, KP, SD, SY, RU, BY, VE, IQ, AF or LY is declined.</li>
+            <li><code>sender.company_name</code> must be provided for all corporate payments, not only AFTs.</li>
+            <li>State and ZIP / postcode are not part of the checks.</li>
+          </ul>
+
+          <h3>What it means for you</h3>
+          <p>Before 31 January 2027, review how your platform collects and sends customer names and addresses.
+            Sanitise or reject disallowed characters at the point of capture, stop sending placeholders such as
+            "N/A" or "Test", and make sure corporate payments always include <code>sender.company_name</code>.
+            Handle <code>422</code> responses so customers can correct their details and retry.</p>
+          <p class="muted">Source: Checkout.com —
+            <a href="https://support.checkout.com/hc/en-us/articles/36700375755922-New-data-integrity-checks-for-Account-Funding-Transactions" target="_blank" rel="noopener">New data integrity checks for Account Funding Transactions ↗</a></p>
+        </section>
+
         <!-- MiCA -->
         <section class="doc-section" id="mica">
           <p class="eyebrow">Regulation · EU</p>
@@ -91,35 +266,6 @@
             <a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica" target="_blank" rel="noopener">Markets in Crypto-Assets Regulation (MiCA) ↗</a></p>
         </section>
 
-        <!-- AFT mandate -->
-        <section class="doc-section" id="aft-mandate">
-          <p class="eyebrow">Card schemes · Global</p>
-          <h2>Account Funding Transaction (AFT) mandate</h2>
-          <div class="note note-igaming">
-            <span class="note-tag">Crypto &amp; iGaming</span>
-            <p>Visa and Mastercard require payments that fund an account or wallet to be identified as Account
-              Funding Transactions and carry enhanced sender and recipient data.</p>
-          </div>
-          <p>An Account Funding Transaction (AFT) is a card payment whose purpose is to load funds into an account,
-            wallet, or balance — for example buying crypto, topping up an e-wallet, or making a gambling deposit.
-            The card schemes now require these to be flagged and enriched so the money movement is transparent.</p>
-          <h3>What's changing</h3>
-          <ul>
-            <li>Transactions in affected categories — including MCC <strong>6051</strong> (quasi-cash / crypto) and
-              MCC <strong>7995</strong> (gambling) — must be submitted as AFTs rather than standard purchases.</li>
-            <li>Merchants must pass additional data on the request, including the sender's name, address, and funding
-              account reference, plus recipient details where required.</li>
-            <li>Both schemes are rolling the requirement out in stages; incomplete or mis-flagged transactions risk
-              higher decline rates and non-compliance fees.</li>
-          </ul>
-          <h3>What it means for you</h3>
-          <p>Make sure your integration flags qualifying payments as AFTs and supplies the mandated data fields.
-            Checkout.com supports AFT processing — confirming these fields during integration protects your
-            authorisation rates. See <a href="payin.html">Payin</a> for integration details and the
-            <a href="faq.html">FAQ</a> pre-go-live checklist for data-quality guidance.</p>
-          <p class="muted">Source: Checkout.com documentation —
-            <a href="https://www.checkout.com/docs" target="_blank" rel="noopener">Account Funding Transactions ↗</a></p>
-        </section>
       </div>
     </div>
   </main>
