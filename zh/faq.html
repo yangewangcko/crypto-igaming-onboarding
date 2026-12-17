@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=10" />
+  <link rel="stylesheet" href="../css/styles.css?v=11" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳转到主要内容</a>
@@ -102,6 +102,31 @@
             <summary>我可以设置定期付款吗？</summary>
             <p>可以。您可以使用客户已存储的卡片信息对其进行定期扣款 — 请参阅
               <a href="https://www.checkout.com/docs/payments/accept-payments/pay-with-stored-card-details/recurring-payments-with-stored-card-details" target="_blank" rel="noopener">使用已存储卡片信息的定期付款</a>。</p>
+          </details>
+          <details>
+            <summary>什么是网络令牌（Network Token）？网络令牌如何帮助优化支付？</summary>
+            <p><strong>网络令牌</strong>是由卡组织本身（通过 Visa 令牌服务 Visa Token Service 或 Mastercard 数字化服务 MDES）签发、用于替代客户卡号（PAN）的令牌。
+              该令牌与您的企业绑定，您存储并使用令牌扣款，而不是真实卡号。与只能在单一支付服务商处使用的网关令牌不同，网络令牌在每笔交易中都能被卡组织和发卡行识别。</p>
+            <p><strong>网络令牌如何帮助优化支付：</strong></p>
+            <ul>
+              <li><strong>更高的授权率：</strong>每笔令牌化支付都携带唯一的密文（cryptogram），并与您的企业绑定，因此发卡行更加信任这类交易，误拒的正常支付更少。</li>
+              <li><strong>卡片生命周期自动更新：</strong>当卡片过期、挂失或重新发卡时，卡组织会自动更新令牌背后的卡片信息。
+                已存储卡支付、定期付款和一键支付可以持续正常进行，客户无需重新输入卡号，从而减少"卡片过期 / 已更换"导致的拒绝和非自愿流失。</li>
+              <li><strong>更低的欺诈风险：</strong>令牌只能由被签发的企业使用，即使泄露也无法在其他地方使用，为 3DS 和您的风控规则之外再增加一层安全保障。</li>
+              <li><strong>可能更低的成本：</strong>在已有可用网络令牌的情况下改用完整卡号提交，在部分地区可能产生更高的卡组织费用。</li>
+              <li><strong>减少敏感卡数据</strong>在您系统中的暴露。</li>
+            </ul>
+            <p><strong>在 Checkout.com 使用网络令牌：</strong>当您通过 Checkout.com 存储卡片时（例如<a href="payin.html#store-card">卡片存储方案</a>），
+              系统默认会为 Visa 和 Mastercard 卡片生成网络令牌。您可以在单笔请求中通过 <code>processing.provision_network_token: false</code> 选择不生成。
+              订阅网络令牌 webhook 即可接收生命周期更新通知。如需启用同步生成或使用"生成网络令牌"接口，请联系您的客户经理。</p>
+            <p><strong>官方参考文档：</strong></p>
+            <ul>
+              <li>Checkout.com — <a href="https://www.checkout.com/docs/payments/store-and-manage-credentials/store-credentials/network-tokens" target="_blank" rel="noopener">网络令牌（英文）</a></li>
+              <li>Checkout.com — <a href="https://www.checkout.com/blog/network-tokens-explained" target="_blank" rel="noopener">网络令牌详解（英文）</a></li>
+              <li>Visa — <a href="https://developer.visa.com/capabilities/vts" target="_blank" rel="noopener">Visa 令牌服务（Visa Token Service，英文）</a></li>
+              <li>Mastercard — <a href="https://developer.mastercard.com/mdes-digital-enablement/documentation/" target="_blank" rel="noopener">Mastercard 数字化服务（MDES，英文）</a></li>
+              <li>EMVCo — <a href="https://www.emvco.com/emv-technologies/payment-tokenisation/" target="_blank" rel="noopener">EMV® 支付令牌化（英文）</a></li>
+            </ul>
           </details>
           <details>
             <summary>我的上线前检查清单应包含哪些内容？</summary>

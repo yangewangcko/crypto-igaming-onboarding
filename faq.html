@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,6 +103,42 @@
             <summary>Can I set up recurring payments?</summary>
             <p>Yes. You can charge a customer on a recurring basis using their stored card details — see
               <a href="https://www.checkout.com/docs/payments/accept-payments/pay-with-stored-card-details/recurring-payments-with-stored-card-details" target="_blank" rel="noopener">Recurring payments with stored card details</a>.</p>
+          </details>
+          <details>
+            <summary>What is a network token? How do network tokens help optimise payments?</summary>
+            <p>A <strong>network token</strong> is a replacement for a customer's card number (PAN) that is issued by
+              the card scheme itself, through the Visa Token Service or Mastercard Digital Enablement Service (MDES).
+              The token is bound to your business. You store and charge it instead of the real card number. Unlike a
+              gateway token, which only works with one payment provider, a network token is recognised by the scheme
+              and the issuer on every transaction.</p>
+            <p><strong>How network tokens help optimise payments:</strong></p>
+            <ul>
+              <li><strong>Higher authorisation rates:</strong> each tokenised payment carries a unique cryptogram and
+                is tied to your business, so issuers trust it more and decline fewer legitimate payments.</li>
+              <li><strong>Automatic card lifecycle updates:</strong> when a card expires, is lost or is reissued, the
+                scheme updates the card details behind the token automatically. Stored-card, recurring and one-click
+                payments keep working without the customer re-entering their card, so you see fewer
+                "expired / replaced card" declines and less involuntary churn.</li>
+              <li><strong>Lower fraud risk:</strong> a token is only usable by the business it was issued to, so a
+                leaked token is worthless elsewhere. This adds a security layer on top of 3DS and your fraud rules.</li>
+              <li><strong>Potentially lower costs:</strong> sending the full card number instead of an available
+                network token may incur a higher scheme fee in some regions.</li>
+              <li><strong>Less exposure of sensitive card data</strong> across your systems.</li>
+            </ul>
+            <p><strong>Using network tokens with Checkout.com:</strong> when you store a card with Checkout.com
+              (for example in the <a href="payin.html#store-card">Store Card Solution</a>), Visa and Mastercard
+              network tokens are provisioned by default. You can opt out per request with
+              <code>processing.provision_network_token: false</code>. Subscribe to the network token webhooks to be
+              notified of lifecycle updates. To enable synchronous provisioning or use the Provision a network token
+              endpoint, contact your account manager.</p>
+            <p><strong>Official references:</strong></p>
+            <ul>
+              <li>Checkout.com — <a href="https://www.checkout.com/docs/payments/store-and-manage-credentials/store-credentials/network-tokens" target="_blank" rel="noopener">Network tokens</a></li>
+              <li>Checkout.com — <a href="https://www.checkout.com/blog/network-tokens-explained" target="_blank" rel="noopener">Network tokens explained</a></li>
+              <li>Visa — <a href="https://developer.visa.com/capabilities/vts" target="_blank" rel="noopener">Visa Token Service</a></li>
+              <li>Mastercard — <a href="https://developer.mastercard.com/mdes-digital-enablement/documentation/" target="_blank" rel="noopener">Mastercard Digital Enablement Service (MDES)</a></li>
+              <li>EMVCo — <a href="https://www.emvco.com/emv-technologies/payment-tokenisation/" target="_blank" rel="noopener">EMV® Payment Tokenisation</a></li>
+            </ul>
           </details>
           <details>
             <summary>What should be on my pre-go-live checklist?</summary>
